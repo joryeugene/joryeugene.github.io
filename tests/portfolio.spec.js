@@ -136,28 +136,23 @@ test.describe('portfolio shell', () => {
     await expect(page.locator('.archive-card h3')).toHaveText([
       'Totally Reliable Delivery Service',
       'Workhelix Nucleus',
-      'Calmhive',
-      'keephive',
-      'Pray Orthodox'
+      'PromptHive',
+      'Prayer books for the web'
     ]);
     await expect(page.getByText(/four online ragdolls can form a flying chain beneath a jetpack/i)).toBeVisible();
-    await expect(page.getByText(/resolves each day.*Midnight Office, Matins, Hours, Typika, Vespers, and Compline/i)).toBeVisible();
-    await expect(page.locator('.archive-section')).not.toContainText(/4,017|39,891|saints|fasting guidance|85 books/i);
-    await expect(page.getByText('Daily prayer reader', { exact: true })).toBeVisible();
     await expect(page.getByText(/HRIS, AI-usage, and prompt data/i)).toBeVisible();
     await expect(page.getByText(/15\+?.*ECharts|more than 15.*ECharts/i)).toHaveCount(0);
     await expect(page.getByText(/built (its )?interactive analytics and assessment workflows/i)).toHaveCount(0);
     await expect(page.getByText(/company-wide ROI picture/i)).toBeVisible();
-    await expect(page.getByText(/Nine Claude Code hooks capture facts and decisions/i)).toBeVisible();
-    await expect(page.getByText(/hive verify/)).toBeVisible();
-    await expect(page.locator('a[href="/blog/knowledge-sidecar/"]')).toBeVisible();
-    await expect(page.getByText(/retry path for a known usage-limit response/i)).toBeVisible();
-    await expect(page.locator('.archive-card h3 a')).toHaveCount(5);
-    const { gridWidth, prayWidth } = await page.evaluate(() => ({
-      gridWidth: document.querySelector('.archive-grid').getBoundingClientRect().width,
-      prayWidth: document.querySelector('.archive-card--wide').getBoundingClientRect().width
-    }));
-    expect(Math.abs(gridWidth - prayWidth)).toBeLessThanOrEqual(2);
+    const selected = page.locator('.archive-section');
+    await expect(selected).not.toContainText(/Calmhive|keephive|4,017|39,891|saints|fasting guidance|85 books/i);
+    await expect(selected.getByRole('link', { name: 'PromptHive', exact: true })).toHaveAttribute('href', 'https://github.com/joryeugene/prompthive');
+    const prayer = selected.locator('.archive-card').filter({ has: page.getByRole('heading', { name: 'Prayer books for the web', exact: true }) });
+    await expect(prayer.getByRole('link', { name: 'Pray Orthodox', exact: true })).toHaveAttribute('href', 'https://prayorthodox.com/');
+    await expect(prayer.getByRole('link', { name: 'Condensed Milk', exact: true })).toHaveAttribute('href', 'https://condensedmilk.org/');
+    await prayer.getByRole('link', { name: 'Read the Pray Orthodox case study' }).click();
+    await expect(page).toHaveURL(/\/process\/#theosis$/);
+    await expect(page.getByRole('tab', { name: 'Pray Orthodox' })).toHaveAttribute('aria-selected', 'true');
   });
 
   test('opens a searchable command palette with every approved destination', async ({ page }) => {
