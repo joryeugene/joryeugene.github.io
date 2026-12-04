@@ -108,18 +108,18 @@ test('Writing and Contact use direct complete sentences', async ({ page }) => {
 test('articles contain their Markdown content before JavaScript runs', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/blog/portable-agent-factory/');
+  await page.goto('/blog/ai-engineer-verification/');
 
   const article = page.locator('article#content');
-  await expect(article).toHaveAttribute('data-markdown-source', '/blog/portable-agent-factory/portable-agent-factory.md');
-  await expect(article.locator('h1')).toContainText('I Wanted to Own the Harness');
+  await expect(article).toHaveAttribute('data-markdown-source', '/blog/ai-engineer-verification/ai-engineer-verification.md');
+  await expect(article.locator('h1')).toContainText('Takeaways & Verification');
   expect((await article.innerText()).length).toBeGreaterThan(4000);
   await expect(page.locator('script[src="/js/marked.min.js"]')).toHaveCount(0);
   await context.close();
 });
 
 test('search metadata exposes canonical URLs and every public page', async ({ page }) => {
-  for (const path of ['/', '/process/', '/blog/', '/contact/', '/blog/portable-agent-factory/']) {
+  for (const path of ['/', '/process/', '/blog/', '/contact/', '/blog/ai-engineer-verification/']) {
     await page.goto(path);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://jorypestorious.com${path}`);
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -130,13 +130,13 @@ test('search metadata exposes canonical URLs and every public page', async ({ pa
   const robots = await (await page.request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: https://jorypestorious.com/sitemap.xml');
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
-  for (const path of ['/', '/process/', '/blog/', '/contact/', '/blog/portable-agent-factory/']) {
+  for (const path of ['/', '/process/', '/blog/', '/contact/', '/blog/ai-engineer-verification/']) {
     expect(sitemap).toContain(`<loc>https://jorypestorious.com${path}</loc>`);
   }
 });
 
 test('article synchronization is committed and legacy payloads are absent', async () => {
-  const article = await readFile('blog/portable-agent-factory/index.html', 'utf8');
+  const article = await readFile('blog/ai-engineer-verification/index.html', 'utf8');
   expect(article).not.toContain('markdownPath:');
   expect(article).not.toContain('id="change"');
   expect(article).not.toContain('/js/marked.min.js');
@@ -144,4 +144,16 @@ test('article synchronization is committed and legacy payloads are absent', asyn
   const portfolioCss = await readFile('css/portfolio.css', 'utf8');
   expect(portfolioCss).toContain('/jpg/georgie-home-v2-pair.webp');
   expect(portfolioCss).not.toContain('/jpg/georgie-home-v2-pair.png');
+});
+
+test('withdrawn article is gone from public navigation, metadata, and direct links', async ({ request }) => {
+  const slug = 'portable-agent-factory';
+  for (const path of ['/blog/', '/blog/feed.xml', '/sitemap.xml', '/js/blog-common.js']) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    expect(await response.text()).not.toContain(slug);
+  }
+  for (const path of [`/blog/${slug}/`, `/blog/${slug}/portable-agent-factory.md`, `/blog/${slug}/codex-desktop-won.png`]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
 });

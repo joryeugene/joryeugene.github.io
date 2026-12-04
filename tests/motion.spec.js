@@ -131,7 +131,7 @@ test('palette and reader motion stay compact, stable, and touch-safe', async ({ 
   expect(await firstCommand.evaluate((element) => getComputedStyle(element).transform)).toBe('none');
   await attachPausedFrames(page, palette.locator('.palette-panel'), testInfo, 'portfolio-palette');
 
-  await page.goto('/blog/portable-agent-factory/');
+  await page.goto('/blog/ai-engineer-verification/');
   await page.evaluate(() => window.scrollTo(0, 520));
   await expect(page.locator('.reader-toc')).toBeVisible();
   const readerDog = page.locator('.reader-georgie');
@@ -182,7 +182,7 @@ test('responsive motion surfaces stay inside the viewport and leave visual artif
     { name: 'process-georgie', path: '/process/', target: '[data-case-panel]:not([hidden]) .georgie-egg--process', anchor: '[data-case-panel]:not([hidden]) .process-case-shot', readable: '[data-case-panel]:not([hidden]) .process-case-copy h2', trigger: '[data-case-panel]:not([hidden]) .georgie-egg--process' },
     { name: 'writing-georgie', path: '/blog/', target: '.georgie-egg--writing', anchor: '.writing-feature', readable: '.writing-feature h2', trigger: '.writing-feature' },
     { name: 'contact-georgie', path: '/contact/', target: '.contact-georgie-wrap', anchor: '.contact-path:first-of-type', readable: '.contact-path:first-of-type .contact-action', trigger: '.contact-georgie-wrap', edge: 'top' },
-    { name: 'reader-georgie', path: '/blog/portable-agent-factory/', target: '.reader-georgie', anchor: '.reader-rail-slot', readable: '.markdown-body', trigger: '.reader-georgie', click: true }
+    { name: 'reader-georgie', path: '/blog/ai-engineer-verification/', target: '.reader-georgie', anchor: '.reader-rail-slot', readable: '.markdown-body', trigger: '.reader-georgie', click: true }
   ];
   const runtimeErrors = [];
   page.on('pageerror', (error) => runtimeErrors.push(error.message));

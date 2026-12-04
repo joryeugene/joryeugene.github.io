@@ -7,7 +7,7 @@ test.describe('shared blog reader', () => {
       body: 'body { margin: 0; }',
     }));
 
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
 
     await expect(page.locator('.reader-site-header')).toHaveCSS('display', 'grid');
   });
@@ -37,7 +37,7 @@ test.describe('shared blog reader', () => {
   });
 
   test('uses measured chrome geometry with a narrower article and readable contents rail', async ({ page }) => {
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
     await page.evaluate(() => window.scrollTo(0, 520));
     await expect(page.locator('.reader-toc')).toBeVisible();
 
@@ -271,7 +271,7 @@ test.describe('shared blog reader', () => {
     page.on('request', (request) => {
       if (request.resourceType() === 'document') documentRequests.push(request.url());
     });
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
     await page.evaluate(() => window.scrollTo(0, 520));
     await expect(page.locator('.reader-toc')).toBeVisible();
     await page.evaluate(() => {
@@ -298,7 +298,7 @@ test.describe('shared blog reader', () => {
 
   test('activates a section before its heading reaches the sticky chrome', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
     const link = page.locator('.reader-toc-link').nth(3);
     const href = await link.getAttribute('href');
 
@@ -316,7 +316,7 @@ test.describe('shared blog reader', () => {
 
   test('keeps each clicked contents section highlighted after scrolling', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
     await page.evaluate(() => window.scrollTo(0, 520));
     await expect(page.locator('.reader-toc')).toBeVisible();
 
@@ -331,7 +331,7 @@ test.describe('shared blog reader', () => {
 
   test('updates progress and keeps the active contents link in the visible rail', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/blog/portable-agent-factory/');
+    await page.goto('/blog/ai-engineer-verification/');
     await page.evaluate(() => window.scrollTo(0, 520));
     await expect(page.locator('.reader-toc')).toBeVisible();
 

@@ -339,15 +339,15 @@ test.describe('portfolio pages', () => {
     await expect(search).toBeFocused();
     await expect(page.locator('#vim-search')).toHaveCount(0);
 
-    await expect(counter).toHaveText('8 shown · 18 total');
-    await expect(feature.locator('time')).toHaveAttribute('datetime', '2026-08-09');
-    await expect(feature.locator('time')).toHaveText('Aug 9, 2026');
-    await expect(rows.locator('time')).toHaveCount(17);
-    await expect(rows.first().locator('time')).toHaveAttribute('datetime', '2026-07-06');
-    await expect(showAll).toHaveText('Show 10 more essays');
+    await expect(counter).toHaveText('8 shown · 17 total');
+    await expect(feature.locator('time')).toHaveAttribute('datetime', '2026-07-06');
+    await expect(feature.locator('time')).toHaveText('Jul 6, 2026');
+    await expect(rows.locator('time')).toHaveCount(16);
+    await expect(rows.first().locator('time')).toHaveAttribute('datetime', '2026-04-16');
+    await expect(showAll).toHaveText('Show 9 more essays');
     await expect(showAll).toHaveAttribute('aria-expanded', 'false');
 
-    await search.fill('manifesto');
+    await search.fill('game feel');
     await expect(feature).toBeVisible();
     await expect(page.locator('.writing-row:visible')).toHaveCount(0);
     await expect(counter).toHaveText('1 result');
@@ -363,7 +363,7 @@ test.describe('portfolio pages', () => {
     await expect(page.getByText('Complexity Protects Itself', { exact: true })).toBeVisible();
     await page.keyboard.press('ArrowDown');
     await expect(page.getByText('Complexity Protects Itself', { exact: true }).locator('..')).toBeFocused();
-    await expect(page.locator('.writing-feature__art img')).toHaveAttribute('src', '/blog/portable-agent-factory/codex-desktop-won.webp');
+    await expect(page.locator('.writing-feature__art img')).toHaveAttribute('src', '/blog/ai-engineer-verification/dark-factory-charms-optimized.jpg');
     await expect(page.locator('.writing-feature__art')).toHaveCSS('background-image', 'none');
 
     await search.fill('');
@@ -376,7 +376,7 @@ test.describe('portfolio pages', () => {
     await page.keyboard.press('k');
     await expect(showAll).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.locator('.writing-row:visible')).toHaveCount(17);
+    await expect(page.locator('.writing-row:visible')).toHaveCount(16);
     await expect(showAll).toHaveAttribute('aria-expanded', 'true');
     await expect(rows.nth(7)).toBeFocused();
     await expect(rows.nth(7)).toHaveClass(/is-selected/);
@@ -394,10 +394,10 @@ test.describe('portfolio pages', () => {
   test('the featured essay is one card target while Georgie stays a separate button', async ({ page }) => {
     await page.goto('/blog/');
     const feature = page.locator('.writing-feature');
-    const link = feature.getByRole('link', { name: 'Read I Wanted to Own the Harness. Then Codex Desktop Won.' });
+    const link = feature.getByRole('link', { name: "Read AI Engineer World's Fair 2026: Takeaways & Verification" });
     const georgie = feature.getByRole('button', { name: 'Wake Georgie on the featured essay' });
 
-    await expect(link).toHaveAttribute('href', '/blog/portable-agent-factory/');
+    await expect(link).toHaveAttribute('href', '/blog/ai-engineer-verification/');
     await expect(georgie).toBeVisible();
     await link.focus();
     await expect(link).toBeFocused();
@@ -411,7 +411,7 @@ test.describe('portfolio pages', () => {
     const art = await feature.locator('.writing-feature__art').boundingBox();
     expect(art).not.toBeNull();
     await page.mouse.click(art.x + 20, art.y + 20);
-    await expect(page).toHaveURL(/\/blog\/portable-agent-factory\/$/);
+    await expect(page).toHaveURL(/\/blog\/ai-engineer-verification\/$/);
   });
 
   test('contact page exposes direct destinations and the 15-minute Sync', async ({ page }) => {

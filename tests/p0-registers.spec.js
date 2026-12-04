@@ -123,14 +123,14 @@ test('command and search prompts accept registers and clipboard text', async ({ 
   await type(page, 'e ');
   await page.evaluate(() => {
     const clipboardData = new DataTransfer();
-    clipboardData.setData('text', 'portable-agent-factory');
+    clipboardData.setData('text', 'ai-engineer-verification');
     document.dispatchEvent(new ClipboardEvent('paste', {
       bubbles: true,
       cancelable: true,
       clipboardData
     }));
   });
-  await expect(page.locator('#vim-cmdline')).toHaveText(':e portable-agent-factory');
+  await expect(page.locator('#vim-cmdline')).toHaveText(':e ai-engineer-verification');
   await press(page, 'Escape');
 
   await press(page, '/');
